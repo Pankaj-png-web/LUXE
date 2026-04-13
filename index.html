@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE Store — Premium Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #1a1a1a;
+  --accent: #C9A96E;
+  --bg: #faf9f7;
+  --card: #ffffff;
+  --muted: #8a8680;
+  --border: #e8e4de;
+  --tag-bg: #f2ede6;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--primary); }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,249,247,0.95); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 68px;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; letter-spacing: 4px; color: var(--primary); text-decoration: none; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--primary); }
+.nav-right { display: flex; gap: 1rem; align-items: center; }
+.icon-btn { background: none; border: none; cursor: pointer; font-size: 1.05rem; padding: 6px; border-radius: 8px; transition: background 0.2s; }
+.icon-btn:hover { background: #f0ece6; }
+.cart-btn { background: var(--primary); color: #fff; border: none; border-radius: 50px; padding: 0.45rem 1.2rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.2s; }
+.cart-btn:hover { background: #333; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 92vh; display: flex; align-items: center;
+  background: linear-gradient(130deg, #12121e 0%, #1a1a2e 45%, #0f2847 100%);
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(201,169,110,0.04) 0px, rgba(201,169,110,0.04) 1px, transparent 1px, transparent 70px),
+                    repeating-linear-gradient(-45deg, rgba(201,169,110,0.04) 0px, rgba(201,169,110,0.04) 1px, transparent 1px, transparent 70px);
+}
+.hero-inner { position: relative; z-index: 2; display: flex; align-items: center; width: 100%; padding: 0 2.5rem; gap: 4rem; }
+.hero-content { flex: 1; max-width: 580px; }
+.hero-eyebrow { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--accent); display: inline-block; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5.5vw, 4.8rem); line-height: 1.07; color: #fff; margin-bottom: 1.5rem; }
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; max-width: 420px; }
+.hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.btn-gold { background: var(--accent); color: #1a1a1a; padding: 0.9rem 2.2rem; border-radius: 50px; font-size: 0.82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,169,110,0.4); }
+.btn-outline { background: none; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85); padding: 0.9rem 2.2rem; border-radius: 50px; font-size: 0.82rem; font-weight: 500; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.btn-outline:hover { border-color: #fff; color: #fff; }
+.hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; }
+.hero-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; }
+.hero-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+.hero-visual { flex: 0 0 420px; position: relative; }
+.hero-img-main {
+  width: 340px; height: 420px; border-radius: 20px; overflow: hidden;
+  margin-left: auto; position: relative; z-index: 2;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+.hero-img-main img { width: 100%; height: 100%; object-fit: cover; }
+.hero-img-float {
+  position: absolute; bottom: -30px; left: -20px;
+  width: 180px; height: 220px; border-radius: 16px; overflow: hidden;
+  border: 4px solid rgba(255,255,255,0.1); z-index: 3;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.hero-img-float img { width: 100%; height: 100%; object-fit: cover; }
+.hero-badge-float {
+  position: absolute; top: 20px; left: 0; z-index: 4;
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px; padding: 14px 18px;
+}
+.hbf-label { font-size: 0.65rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+.hbf-val { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--accent); font-weight: 700; }
+
+/* ─── TRUST BAR ─── */
+.trust-bar { background: var(--primary); }
+.trust-inner { display: flex; justify-content: center; gap: 0; }
+.trust-item { display: flex; align-items: center; gap: 10px; padding: 1rem 2.5rem; border-right: 1px solid rgba(255,255,255,0.08); }
+.trust-item:last-child { border-right: none; }
+.trust-icon { font-size: 1.1rem; }
+.trust-text { font-size: 0.78rem; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; }
+.trust-text strong { color: #fff; font-weight: 500; }
+
+/* ─── SECTION COMMON ─── */
+.section { padding: 5rem 2.5rem; }
+.section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2.5rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 2rem; }
+.see-all { font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); text-decoration: none; font-weight: 600; cursor: pointer; }
+
+/* ─── CATEGORIES ─── */
+.cats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.cat-card { border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; aspect-ratio: 3/4; transition: transform 0.35s; }
+.cat-card:hover { transform: scale(1.03); }
+.cat-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.cat-card:hover img { transform: scale(1.08); }
+.cat-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 50%, transparent 100%); }
+.cat-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.4rem; }
+.cat-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fff; margin-bottom: 3px; }
+.cat-count { font-size: 0.72rem; color: rgba(255,255,255,0.6); letter-spacing: 1px; }
+
+/* ─── PRODUCTS ─── */
+.products-section { background: #fff; padding: 5rem 2.5rem; }
+.filter-tabs { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.ftab { background: var(--tag-bg); border: none; padding: 0.5rem 1.3rem; border-radius: 50px; font-size: 0.78rem; font-weight: 500; cursor: pointer; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+.ftab.active, .ftab:hover { background: var(--primary); color: #fff; }
+.products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+/* ─── PRODUCT CARD ─── */
+.product-card { background: var(--card); border-radius: 18px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); transition: all 0.3s; position: relative; }
+.product-card:hover { transform: translateY(-7px); box-shadow: 0 24px 48px rgba(0,0,0,0.1); }
+.product-img { width: 100%; aspect-ratio: 4/5; position: relative; overflow: hidden; background: #f5f2ee; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.product-card:hover .product-img img { transform: scale(1.07); }
+.product-badge { position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 0.62rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 50px; }
+.badge-new { background: #1a1a1a; color: #fff; }
+.badge-sale { background: #e74c3c; color: #fff; }
+.badge-pop { background: var(--accent); color: #1a1a1a; }
+.badge-trend { background: #8b5cf6; color: #fff; }
+.product-wish { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.92); border: none; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.product-wish:hover { transform: scale(1.15); }
+.quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(26,26,26,0.92); color: #fff; text-align: center; padding: 0.7rem; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; transform: translateY(100%); transition: transform 0.3s; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
+.product-card:hover .quick-add { transform: translateY(0); }
+.product-body { padding: 1rem 1.1rem 1.2rem; }
+.product-brand { font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.product-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; line-height: 1.45; color: var(--primary); margin-bottom: 7px; }
+.product-stars { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+.stars { font-size: 0.65rem; color: #f4a820; letter-spacing: 1px; }
+.rating-count { font-size: 0.7rem; color: var(--muted); }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.price-now { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+.price-old { font-size: 0.82rem; color: var(--muted); text-decoration: line-through; margin-left: 5px; }
+.add-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; border: none; cursor: pointer; font-size: 1.3rem; font-weight: 300; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+.add-btn:hover { background: var(--accent); color: var(--primary); transform: scale(1.1); }
+
+/* ─── SALE BANNER ─── */
+.sale-banner {
+  margin: 0 2.5rem 5rem;
+  background: linear-gradient(120deg, #0f0f1a 0%, #1a1a2e 50%, #0a2040 100%);
+  border-radius: 24px; padding: 4.5rem; overflow: hidden; position: relative;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3rem;
+}
+.sale-bg { position: absolute; right: 0; top: 0; bottom: 0; width: 50%; background: radial-gradient(ellipse at right, rgba(201,169,110,0.08) 0%, transparent 70%); }
+.sale-eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.sale-title { font-family: 'Playfair Display', serif; font-size: 3rem; color: #fff; line-height: 1.1; margin-bottom: 1rem; }
+.sale-sub { color: rgba(255,255,255,0.5); font-size: 0.95rem; line-height: 1.65; max-width: 420px; margin-bottom: 2rem; font-weight: 300; }
+.sale-right { text-align: center; position: relative; z-index: 2; }
+.sale-circle { width: 200px; height: 200px; border-radius: 50%; border: 1.5px solid rgba(201,169,110,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.sale-pct { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--accent); line-height: 1; }
+.sale-off { font-size: 0.7rem; letter-spacing: 3px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-top: 4px; }
+
+/* ─── LOOKBOOK ─── */
+.lookbook { padding: 5rem 2.5rem; background: var(--bg); }
+.lookbook-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 1.2rem; }
+.look-item { border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; }
+.look-item:first-child { grid-row: span 2; }
+.look-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.look-item:hover img { transform: scale(1.06); }
+.look-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%); opacity: 0; transition: opacity 0.3s; }
+.look-item:hover .look-overlay { opacity: 1; }
+.look-tag { position: absolute; bottom: 16px; left: 16px; background: rgba(255,255,255,0.92); border-radius: 50px; padding: 6px 14px; font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--primary); opacity: 0; transition: opacity 0.3s; }
+.look-item:hover .look-tag { opacity: 1; }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials { padding: 5rem 2.5rem; background: #fff; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.testi-card { border: 1px solid var(--border); border-radius: 18px; padding: 2rem; transition: box-shadow 0.3s; }
+.testi-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+.testi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; }
+.testi-stars { font-size: 0.75rem; color: #f4a820; letter-spacing: 2px; }
+.testi-verified { font-size: 0.65rem; color: #2ecc71; font-weight: 600; letter-spacing: 0.5px; background: #e8faf0; padding: 3px 8px; border-radius: 50px; }
+.testi-text { font-family: 'Playfair Display', serif; font-size: 0.95rem; line-height: 1.7; color: #333; font-style: italic; margin-bottom: 1.5rem; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+.testi-name { font-size: 0.88rem; font-weight: 600; color: var(--primary); }
+.testi-loc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+/* ─── NEWSLETTER ─── */
+.newsletter { padding: 5rem 2.5rem; background: var(--bg); text-align: center; }
+.nl-inner { max-width: 520px; margin: 0 auto; }
+.nl-eyebrow { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.nl-title { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.8rem; }
+.nl-sub { color: var(--muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 2rem; }
+.nl-form { display: flex; gap: 0; max-width: 420px; margin: 0 auto; }
+.nl-input { flex: 1; padding: 0.85rem 1.2rem; border: 1px solid var(--border); border-right: none; border-radius: 50px 0 0 50px; font-size: 0.88rem; font-family: 'DM Sans', sans-serif; background: #fff; outline: none; color: var(--primary); }
+.nl-input:focus { border-color: var(--accent); }
+.nl-btn { background: var(--primary); color: #fff; border: none; padding: 0.85rem 1.8rem; border-radius: 0 50px 50px 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+.nl-btn:hover { background: #333; }
+
+/* ─── FOOTER ─── */
+footer { background: #0f0f0f; color: rgba(255,255,255,0.55); padding: 4.5rem 2.5rem 2rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3.5rem; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #fff; letter-spacing: 4px; margin-bottom: 1rem; display: block; }
+.footer-desc { font-size: 0.85rem; line-height: 1.75; max-width: 270px; font-weight: 300; margin-bottom: 1.5rem; }
+.footer-social { display: flex; gap: 0.7rem; }
+.social-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+.social-btn:hover { background: var(--accent); border-color: var(--accent); }
+.footer-col h4 { font-size: 0.7rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 1.3rem; font-weight: 600; }
+.footer-col ul { list-style: none; }
+.footer-col li { font-size: 0.85rem; margin-bottom: 0.65rem; cursor: pointer; transition: color 0.2s; }
+.footer-col li:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 1rem; }
+.footer-copy { font-size: 0.78rem; }
+.payment-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pay-b { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 4px 10px; font-size: 0.68rem; font-weight: 700; color: rgba(255,255,255,0.7); letter-spacing: 0.5px; }
+
+@media (max-width: 1100px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .cats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  nav { padding: 0 1.2rem; }
+  .nav-links { display: none; }
+  .hero-inner { flex-direction: column; padding: 3rem 1.2rem; }
+  .hero-visual { display: none; }
+  .section, .products-section, .lookbook, .testimonials, .newsletter { padding: 3rem 1.2rem; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .sale-banner { padding: 2.5rem 1.5rem; grid-template-columns: 1fr; }
+  .sale-right { display: none; }
+  .lookbook-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .look-item:first-child { grid-row: span 1; }
+  .featured-banner { margin: 0 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">LUXE</a>
+  <div class="nav-links">
+    <a href="#">New Arrivals</a>
+    <a href="#">Women</a>
+    <a href="#">Men</a>
+    <a href="#">Collections</a>
+    <a href="#">Sale</a>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn">🔍</button>
+    <button class="icon-btn">👤</button>
+    <button class="cart-btn" id="cartBtn">🛒 Cart (0)</button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Season Arrivals</p>
+      <h1 class="hero-title">Dress for<br>the <em>Moment</em><br>You Deserve</h1>
+      <p class="hero-sub">Curated fashion from the world's finest designers — timeless pieces for the modern soul.</p>
+      <div class="hero-actions">
+        <button class="btn-gold">Shop Now</button>
+        <button class="btn-outline">View Lookbook</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">New Styles</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">50K+</div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">4.9★</div>
+          <div class="hero-stat-label">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-badge-float">
+        <div class="hbf-label">Today's Deal</div>
+        <div class="hbf-val">60% OFF</div>
+      </div>
+      <div class="hero-img-main">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Fashion Model" loading="lazy">
+      </div>
+      <div class="hero-img-float">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Fashion" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ─── -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🚚</span><span class="trust-text"><strong>Free Delivery</strong> on orders above ₹999</span></div>
+    <div class="trust-item"><span class="trust-icon">↩️</span><span class="trust-text"><strong>Easy Returns</strong> 30-day no hassle policy</span></div>
+    <div class="trust-item"><span class="trust-icon">🔒</span><span class="trust-text"><strong>Secure Payment</strong> 100% safe & encrypted</span></div>
+    <div class="trust-item"><span class="trust-icon">⭐</span><span class="trust-text"><strong>Premium Quality</strong> Handpicked for you</span></div>
+  </div>
+</div>
+
+<!-- ─── CATEGORIES ─── -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Shop by Category</h2>
+    <a class="see-all">View All →</a>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80" alt="Women's Wear" loading="lazy">
+      <div class="cat-overlay"></div>
+      <div class="cat-label">
+        <div class="cat-name">Women's Wear</div>
+        <div class="cat-count">284 Products</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=500&q=80" alt="Men's Wear" loading="lazy">
+      <div class="cat-overlay"></div>
+      <div class="cat-label">
+        <div class="cat-name">Men's Wear</div>
+        <div class="cat-count">196 Products</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Footwear" loading="lazy">
+      <div class="cat-overlay"></div>
+      <div class="cat-label">
+        <div class="cat-name">Footwear</div>
+        <div class="cat-count">142 Products</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80" alt="Accessories" loading="lazy">
+      <div class="cat-overlay"></div>
+      <div class="cat-label">
+        <div class="cat-name">Accessories</div>
+        <div class="cat-count">318 Products</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ─── -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2 class="section-title">Featured Products</h2>
+    <a class="see-all">See All →</a>
+  </div>
+  <div class="filter-tabs">
+    <button class="ftab active" onclick="filterTab(this,'all')">All</button>
+    <button class="ftab" onclick="filterTab(this,'bestseller')">Best Sellers</button>
+    <button class="ftab" onclick="filterTab(this,'new')">New Arrivals</button>
+    <button class="ftab" onclick="filterTab(this,'sale')">On Sale</button>
+    <button class="ftab" onclick="filterTab(this,'under1k')">Under ₹999</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+
+    <div class="product-card" data-tags="new">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80" alt="Floral Midi Dress" loading="lazy">
+        <span class="product-badge badge-new">New</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹1,299')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Zara Studio</div>
+        <div class="product-name">Floral Midi Dress — Summer Edition</div>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="rating-count">(128)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹1,299</span><span class="price-old">₹2,499</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹1,299')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-tags="sale bestseller">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80" alt="Linen Shirt" loading="lazy">
+        <span class="product-badge badge-sale">−40%</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹899')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Mango Men</div>
+        <div class="product-name">Premium Linen Shirt — Slim Fit</div>
+        <div class="product-stars"><span class="stars">★★★★☆</span><span class="rating-count">(94)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹899</span><span class="price-old">₹1,499</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹899')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-tags="bestseller">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Nike Sneakers" loading="lazy">
+        <span class="product-badge badge-pop">Popular</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹3,499')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Nike Studio</div>
+        <div class="product-name">Air Cushion Sneakers — White Cloud</div>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="rating-count">(341)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹3,499</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹3,499')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-tags="new">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80" alt="Crossbody Bag" loading="lazy">
+        <span class="product-badge badge-new">New</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹4,999')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Louis & Co.</div>
+        <div class="product-name">Mini Crossbody Bag — Sage Green</div>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="rating-count">(57)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹4,999</span><span class="price-old">₹7,500</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹4,999')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-tags="sale">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80" alt="Trench Coat" loading="lazy">
+        <span class="product-badge badge-sale">−30%</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹2,799')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">H&M Premium</div>
+        <div class="product-name">Classic Trench Coat — Camel Beige</div>
+        <div class="product-stars"><span class="stars">★★★★☆</span><span class="rating-count">(203)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹2,799</span><span class="price-old">₹3,999</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹2,799')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-tags="under1k bestseller">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=500&q=80" alt="Rings" loading="lazy">
+        <span class="product-badge badge-trend">Trending</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹699')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Aurelia</div>
+        <div class="product-name">Rose Gold Statement Ring — Set of 3</div>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="rating-count">(412)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹699</span><span class="price-old">₹1,299</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹699')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-tags="new under1k">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1473496169904-658ba7574b0d?w=500&q=80" alt="Sunglasses" loading="lazy">
+        <span class="product-badge badge-new">New</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹899')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">RayBan Club</div>
+        <div class="product-name">Classic Aviator Sunglasses — UV400</div>
+        <div class="product-stars"><span class="stars">★★★★☆</span><span class="rating-count">(176)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹899</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹899')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-tags="sale">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80" alt="Backpack" loading="lazy">
+        <span class="product-badge badge-sale">−25%</span>
+        <button class="product-wish" onclick="toggleWish(this)">🤍</button>
+        <button class="quick-add" onclick="addToCart(this, '₹1,499')">+ Quick Add</button>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Puma Active</div>
+        <div class="product-name">Urban Backpack 28L — Midnight Navy</div>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="rating-count">(89)</span></div>
+        <div class="product-footer">
+          <div><span class="price-now">₹1,499</span><span class="price-old">₹1,999</span></div>
+          <button class="add-btn" onclick="addToCart(this, '₹1,499')">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── SALE BANNER ─── -->
+<div class="sale-banner">
+  <div class="sale-bg"></div>
+  <div>
+    <div class="sale-eyebrow">Limited Time Offer</div>
+    <h2 class="sale-title">Summer Sale<br>Is Here.</h2>
+    <p class="sale-sub">Up to 60% off on select collections. Shop before the season ends — your wardrobe deserves this upgrade.</p>
+    <button class="btn-gold">Shop the Sale</button>
+  </div>
+  <div class="sale-right">
+    <div class="sale-circle">
+      <div class="sale-pct">60%</div>
+      <div class="sale-off">OFF</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── LOOKBOOK ─── -->
+<section class="lookbook">
+  <div class="section-header">
+    <h2 class="section-title">The Lookbook</h2>
+    <a class="see-all">See All Looks →</a>
+  </div>
+  <div class="lookbook-grid">
+    <div class="look-item">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=80" alt="Lookbook 1" loading="lazy">
+      <div class="look-overlay"></div>
+      <div class="look-tag">Shop Look</div>
+    </div>
+    <div class="look-item">
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80" alt="Lookbook 2" loading="lazy">
+      <div class="look-overlay"></div>
+      <div class="look-tag">Shop Look</div>
+    </div>
+    <div class="look-item">
+      <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=500&q=80" alt="Lookbook 3" loading="lazy">
+      <div class="look-overlay"></div>
+      <div class="look-tag">Shop Look</div>
+    </div>
+    <div class="look-item">
+      <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=500&q=80" alt="Lookbook 4" loading="lazy">
+      <div class="look-overlay"></div>
+      <div class="look-tag">Shop Look</div>
+    </div>
+    <div class="look-item">
+      <img src="https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?w=500&q=80" alt="Lookbook 5" loading="lazy">
+      <div class="look-overlay"></div>
+      <div class="look-tag">Shop Look</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials">
+  <div class="section-header">
+    <h2 class="section-title">What Our Customers Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-verified">✓ Verified</span>
+      </div>
+      <p class="testi-text">"Absolutely in love with the quality. The fabric feels premium and the fit is just perfect. Will definitely be ordering again and again!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#fdf0e4;color:#c47a2b;">PS</div>
+        <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Mumbai, India</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-verified">✓ Verified</span>
+      </div>
+      <p class="testi-text">"Delivery was lightning fast and the packaging was so beautiful. The dress looked even better in person than in the photos."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#e4f0fd;color:#1a5fa8;">RK</div>
+        <div><div class="testi-name">Rahul Kumar</div><div class="testi-loc">Delhi, India</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-stars">★★★★☆</div>
+        <span class="testi-verified">✓ Verified</span>
+      </div>
+      <p class="testi-text">"Great collection and amazing prices. I've been shopping here for 2 years now and the quality has always been 100% consistent."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#f0e4fd;color:#7c3aed;">AM</div>
+        <div><div class="testi-name">Anjali Mehta</div><div class="testi-loc">Bengaluru, India</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ─── -->
+<section class="newsletter">
+  <div class="nl-inner">
+    <div class="nl-eyebrow">Stay in the Loop</div>
+    <h2 class="nl-title">Get Exclusive Offers</h2>
+    <p class="nl-sub">Subscribe to our newsletter and be the first to know about new arrivals, special deals and style inspiration.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Your email address">
+      <button class="nl-btn">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">LUXE</span>
+      <p class="footer-desc">Premium fashion curated from the world's finest designers — delivered to your door with love.</p>
+      <div class="footer-social">
+        <button class="social-btn">f</button>
+        <button class="social-btn">in</button>
+        <button class="social-btn">▶</button>
+        <button class="social-btn">✉</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li>New Arrivals</li>
+        <li>Women's</li>
+        <li>Men's</li>
+        <li>Accessories</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li>Track Order</li>
+        <li>Returns</li>
+        <li>Size Guide</li>
+        <li>FAQ</li>
+        <li>Contact Us</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Press</li>
+        <li>Privacy Policy</li>
+        <li>Terms of Use</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 LUXE Fashion. All rights reserved.</p>
+    <div class="payment-badges">
+      <span class="pay-b">VISA</span>
+      <span class="pay-b">MC</span>
+      <span class="pay-b">UPI</span>
+      <span class="pay-b">GPay</span>
+      <span class="pay-b">COD</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+let cartCount = 0;
+
+function addToCart(btn, price) {
+  cartCount++;
+  document.getElementById('cartBtn').textContent = '🛒 Cart (' + cartCount + ')';
+  const original = btn.textContent;
+  btn.textContent = '✓';
+  btn.style.background = '#2ecc71';
+  setTimeout(() => {
+    btn.textContent = original === '+ Quick Add' ? '+ Quick Add' : '+';
+    btn.style.background = '';
+  }, 1000);
+}
+
+function toggleWish(btn) {
+  btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+}
+
+function filterTab(el, tag) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    const tags = card.dataset.tags || '';
+    card.style.display = (tag === 'all' || tags.includes(tag)) ? 'block' : 'none';
+  });
+}
+
+// Smooth scroll to products
+document.querySelectorAll('.btn-gold').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
